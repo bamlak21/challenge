@@ -39,7 +39,9 @@ app.post("/users", (req, res) => {
     res.status(201).json({ id: result.lastInsertRowid, name });
   } catch (err) {
     offlineCache.cacheRequest({ type: "user", payload: req.body });
-    res.status(202).json({ message: "User cached offline" });
+    console.log("User cached offline");
+
+    res.status(500).json({ message: "Server error" });
   }
 });
 
@@ -84,7 +86,9 @@ app.post("/progress", (req, res) => {
       .json({ id: result.lastInsertRowid, user_id, lesson, score });
   } catch (err) {
     offlineCache.cacheRequest({ type: "progress", payload: req.body });
-    res.status(202).json({ message: "Progress cached offline" });
+    console.log("Progress cached offline");
+
+    res.status(500).json({ message: "Server error" });
   }
 });
 
